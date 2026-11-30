@@ -5,6 +5,7 @@
 import '../assets/App.css'
 //import '.../public/styles.css'
 import Navbar from "./Navbar";
+import SignIn from "./SignIn";
 
 
 
@@ -17,6 +18,7 @@ class App extends React.Component {
     <>
       <Navbar />
       <BookList />
+      <SignIn />
     </>
     );
   }

@@ -40,3 +40,12 @@ CREATE TABLE reviews (
 
 INSERT INTO reviews VALUES (1, 1, 10, 'First Reviewer', 'This is a great book!');
 
+-- Create user table
+CREATE TABLE users (
+	user_id SERIAL PRIMARY KEY,
+	username VARCHAR(255) UNIQUE NOT NULL,
+	email VARCHAR(255) UNIQUE NOT NULL,
+	password_hash VARCHAR(255) NOT NULL,
+	name VARCHAR(255)
+);
+
