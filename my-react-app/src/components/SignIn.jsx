@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../SignIn.css";
+import "../assets/SignIn.css";
 
 function SignIn() {
     const [email, setEmail] = useState("");

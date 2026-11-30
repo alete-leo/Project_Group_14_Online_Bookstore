@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router";
 
 function Navbar() {
     return (
@@ -6,11 +6,11 @@ function Navbar() {
             <div className="logo">Bookstore</div>
 
             <ul className="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="#books">Books</a></li>
-                <li><a href="#genres">Genres</a></li>
-                <li><a href="#signin">Sign In</a></li>
-                <li><a href="#cart">Shopping Cart</a></li>
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/books">Books</Link></li>
+                <li><Link to="/genres">Genres</Link></li>
+                <li><Link to="/signin">Sign In</Link></li>
+                <li><Link to="/cart">Shopping Cart</Link></li>
             </ul>
         </nav>
     );

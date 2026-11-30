@@ -2,26 +2,28 @@
 //import heroImg from '../assets/hero.png'
 //import reactLogo from '../assets/react.svg'
 //import viteLogo from '../assets/vite.svg'
-import '../assets/App.css'
+import '../assets/App.css';
 //import '.../public/styles.css'
+import Home from "./Home";
 import Navbar from "./Navbar";
 import SignIn from "./SignIn";
-
-
+import { Routes, Route } from "react-router";
 
 import React from "react";
 import BookList from "./BookList";
 
-class App extends React.Component {
-  render() {
-    return (
+function App() {
+  return (
     <>
       <Navbar />
-      <BookList />
-      <SignIn />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/books" element={<BookList />} />
+        <Route path="/signin" element={<SignIn />} />
+      </Routes>
     </>
-    );
-  }
+  );
 }
 
 
@@ -142,4 +144,4 @@ function App() {
 }
   */
 
-export default App
+export default App;
