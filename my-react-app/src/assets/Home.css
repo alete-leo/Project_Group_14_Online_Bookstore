@@ -1,0 +1,59 @@
+
+.home {
+    background-color: #f8f7f4;
+    color: #172a45;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+
+.hero {
+    display: flex;
+    align-items: flext-start;
+    justify-content: space-between;
+    padding: 80px 10%;
+    gap: 50px;
+    background-color: #172a45;
+    color: white;
+}
+
+.hero-content {
+    max-width: auto;
+}
+
+.hero-label {
+    letter-spacing: 3px;
+    font-size: 30px;
+    color: #c5d2e2;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    color:white;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #d5deea;
+    margin-bottom: 30px;
+}
+
+.shop-button {
+    display: inline-block;
+    background-color: #f1e8d8;
+    color: #172a45;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.shop-button:hover {
+    background-color: white;
+}
+
+

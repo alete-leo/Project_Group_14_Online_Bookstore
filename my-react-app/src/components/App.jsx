@@ -3,6 +3,7 @@
 //import reactLogo from '../assets/react.svg'
 //import viteLogo from '../assets/vite.svg'
 import '../assets/App.css';
+import '../assets/NavBar.css';
 //import '.../public/styles.css'
 import Home from "./Home";
 import Navbar from "./Navbar";

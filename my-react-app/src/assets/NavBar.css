@@ -1,0 +1,69 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background-color: #192c49;
+    gap: 30px
+}
+
+.search-bar {
+    display: flex;
+    align-items: stretch;
+    flex: 0 1 520px;
+    width: 520px;
+    max-width: 40%;
+    height: 40px;
+}
+
+.search-bar button {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 11px 16px;
+    border: none;
+    background-color: #e9dfce;
+    color: #192c49;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-style: normla;
+    font-weight: bold;
+}
+/* Nav Bar */
+.navbar { 
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #172642;
+    color: #F7F5EF;
+}
+
+.logo {
+    font-family: 'Playfasir Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: #F7F5EF;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #B49A68;
+}

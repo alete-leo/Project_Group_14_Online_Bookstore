@@ -1,15 +1,11 @@
 body {
-  background-color: #ffeaa7;
-  min-height: 70vh;
-  padding: 1rem;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: hsl(198, 1%, 29%);
-  font-family: "Architects Daughter", cursive;
-  text-align: center;
-  font-size: 130%;
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f8f7f4;
+  color: #192c49;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .container {
@@ -64,6 +60,7 @@ button {
   border-radius: 5px;
   background-color: #ffeaa7;
 }
+
 button span {
   background: #f1f5f8;
   display: block;
