@@ -61,6 +61,21 @@ app.get("/reviews", async (req, res) => {
   res.json(reviews);
 });
 
+app.post("/reviews", async (req, res) => {
+    const { book_id, review_value, username, review_text } = req.body;
+
+    try {
+        const result = await db.query(
+            "INSERT INTO reviews (book_id, review_value, username, review_text) VALUES ($1, $2, $3, $4) RETURNING *",
+            [book_id, review_value, username, review_text]
+        );
+
+        res.json(result.rows[0]);
+    } catch (error) {
+        console.log(error);
+        res.status(500).send("Error submitting review.");
+    }
+});
 
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
