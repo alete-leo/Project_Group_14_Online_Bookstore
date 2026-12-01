@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
-
+import "../assets/BookList.css";
+import { Link } from "react-router";
 function BookList() {
 
   const [books, setBooks] = useState([]);
@@ -27,7 +28,7 @@ function BookList() {
 
   return (
         <div className="book-page">
-            <h1 className="book-page-title">Our Book Collection</h1>
+            <h1 className="book-page-title">Book Catalog</h1>
 
             <div className="book-sections">
                 {divisions.map(division => {
@@ -36,6 +37,7 @@ function BookList() {
                             .trim()
                             .charAt(0)
                             .toUpperCase();
+                            // working on sorting alphabetically by first letter
 
                         return (
                             firstLetter >= division.start &&
@@ -54,14 +56,14 @@ function BookList() {
                                     </p>
                                 ) : (
                                     sectionBooks.map(book => (
-                                        <div
-                                            className="book-card"
-                                            key={book.id}
-                                        >
+                                        <Link to={`/books/${book.id}`} className="book-link" key={book.id}>
+                                        <div className="book-card" key={book.id}>
                                             <h3>{book.title}</h3>
                                             <p>Book ID: {book.id}</p>
                                             <p>Author ID: {book.author_id}</p>
+                                            
                                         </div>
+                                        </Link>
                                     ))
                                 )}
                             </div>

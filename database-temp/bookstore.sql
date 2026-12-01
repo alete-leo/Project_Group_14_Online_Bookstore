@@ -13,6 +13,10 @@ CREATE TABLE books (
   id INT,
   author_id INT,
   title VARCHAR(255),
+  descr TEXT,
+  -- since this is new, you may have to do 
+  --ALTER TABLE books
+  --ADD COLUMN descr TEXT;
   PRIMARY KEY (id)
 );
 

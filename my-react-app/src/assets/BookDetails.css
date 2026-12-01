@@ -1,0 +1,45 @@
+
+.book-details {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.back-to-books {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #493b2a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-to-books:hover {
+    text-decoration: underline;
+}
+
+.book-details-card {
+    background-color: #f4f1eb;
+    border: 1px solid #ddd5c8;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.book-details-card h1 {
+    color: #493b2a;
+    border-bottom: 2px solid #c8b99f;
+    padding-bottom: 15px;
+}
+
+.book-information {
+    margin: 25px 0;
+}
+
+.book-information p {
+    margin: 12px 0;
+    color: #555;
+}
+
+.book-details-card h2 {
+    color: #493b2a;
+}
