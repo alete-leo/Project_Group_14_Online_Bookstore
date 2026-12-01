@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from "react";
-import "../assets/BookList.css";
+import "../assets/General.css";
 import { Link } from "react-router";
 function BookList() {
 

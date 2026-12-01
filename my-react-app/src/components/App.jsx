@@ -13,6 +13,7 @@ import { Routes, Route } from "react-router";
 import React from "react";
 import BookList from "./BookList";
 import BookDetails from "./BookDetails";
+import AuthorDetails from "./AuthorDetails";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/books" element={<BookList />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/books/:id" element={<BookDetails />} />
+        <Route path="/authors/:id" element={<AuthorDetails />} />
       </Routes>
     </>
   );

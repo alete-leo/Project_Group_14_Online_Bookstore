@@ -1,11 +1,12 @@
 
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router";
-import "../assets/BookDetails.css";
+import "../assets/General.css";
 
 function BookDetails() {
     const { id } = useParams();
     const [book, setBook] = useState(null);
+    const [author, setAuthor] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -24,6 +25,24 @@ function BookDetails() {
                 setLoading(false);
             });
     }, [id]);
+
+    useEffect(() => {
+        if (book) {
+            fetch("http://localhost:3000/authors")
+                .then(response => response.json())
+                .then(data => {
+                    const selectedAuthor = data.find(
+                        author => author.id.toString() ===
+                            book.author_id.toString()
+                    );
+
+                    setAuthor(selectedAuthor);
+                })
+                .catch(error => {
+                    console.log("Error fetching author:", error);
+                });
+        }
+    }, [book]);
 
     if (loading) {
         return <p>Loading book information...</p>;
@@ -49,7 +68,7 @@ function BookDetails() {
 
                 <div className="book-information">
                     <p><strong>Book ID:</strong> {book.id}</p>
-                    <p><strong>Author ID:</strong> {book.author_id}</p>
+                    <p><strong>Author:</strong> {" "} {author && (<Link to={`/authors/${author.id}`} className="author-name-link"> {author.username} </Link> )} </p>
                 </div>
 
                 <h2>About This Book</h2>
