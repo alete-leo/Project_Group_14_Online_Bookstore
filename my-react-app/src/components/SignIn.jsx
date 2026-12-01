@@ -8,30 +8,44 @@ function SignIn() {
     return (
         <div className="signin-page">
             <div className="signin-card">
-                <h1>Welcome Back</h1>
+                <h1>Welcome</h1>
                 <p>Sign in to your bookstore account</p>
 
                 <form>
-                    <label htmlFor="email">Email Address</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        placeholder="Enter your email" 
-                        value={email} 
-                        onChange={(event) => setEmail(event.target.value)}
-                    />
+                    <div className="input-group">
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                        />
+                    </div>
 
-                    <label htmlFor="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                    />
+                    <div className="input-group">
+                        <input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                        />
+                    </div>
 
-                    <button type="submit">Sign In</button>
+                    <div className="signin-options">
+                        <div className="remember-me">
+                            <input type="checkbox" />
+                            <label>Remember me</label>
+                        </div>
+                        <a href='#'>Forgot password?</a>
+                    </div>
+
+                    <button type="submit">Login</button>
+
                 </form>
+
+                <div className="register-link">
+                    <p>Don't have an account? <a href="#">Register</a></p>
+                </div>
+
             </div>
         </div>
     );

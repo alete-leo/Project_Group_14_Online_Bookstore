@@ -14,6 +14,7 @@ import React from "react";
 import BookList from "./BookList";
 import BookDetails from "./BookDetails";
 import AuthorDetails from "./AuthorDetails";
+import Footer from "./Footer";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
         <Route path="/books/:id" element={<BookDetails />} />
         <Route path="/authors/:id" element={<AuthorDetails />} />
       </Routes>
+
+      <Footer />
     </>
   );
 }

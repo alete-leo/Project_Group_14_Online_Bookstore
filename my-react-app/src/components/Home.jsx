@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import "../assets/Home.css";
+import bookstoreImage from "../assets/bookstore.jpg";
 
 function Home() {
     return(
@@ -15,6 +16,13 @@ function Home() {
                     <Link to="/books" className="shop-button">
                     Explore Our Book Collection
                     </Link>
+                </div>
+
+                <div className="hero-image">
+                    <img
+                        src={bookstoreImage}
+                        alt="Bookstore Image"
+                    />
                 </div>
             </section>
         </main>

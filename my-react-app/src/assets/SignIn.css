@@ -1,0 +1,106 @@
+.signin-page {
+    background-color: #F7F5EF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 72px);
+}
+
+.signin-card {
+    background: #172642;
+    backdrop-filter: blur(15px);
+    width: 420px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.signin-card h1 {
+    color: white;
+    text-align: center;
+    font-size: 36px;
+}
+
+.signin-card p {
+    color:white;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.signin-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.signin-card input {
+    width: 100%;
+    padding: 14px 18px;
+    box-sizing: border-box;
+    border: 1px solid white;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.signin-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.signin-options a {
+    color: white;
+}
+
+.signin-options a:hover {
+    background-color: #e9dfce;
+    color: black;
+    border: 1px solid black;
+}
+
+.remember-me {
+    color:white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.remember-me input {
+    width: auto;
+}
+
+.signin-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #e9dfce;
+    color: #333;
+    cursor: pointer;
+}
+
+.signin-card button:hover {
+    background-color: white;
+    border: 1px solid white;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: white;
+}
+
+.register-link a:hover {
+    background-color: #e9dfce;
+    color: black;
+    border: 1px solid black;
+}
