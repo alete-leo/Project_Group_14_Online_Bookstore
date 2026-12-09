@@ -8,6 +8,7 @@ import '../assets/NavBar.css';
 import Home from "./Home";
 import Navbar from "./Navbar";
 import SignIn from "./SignIn";
+import SignUp from "./SignUp";
 import { Routes, Route } from "react-router";
 
 import React from "react";
@@ -25,6 +26,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<BookList />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/books/:id" element={<BookDetails />} />
         <Route path="/authors/:id" element={<AuthorDetails />} />
       </Routes>
