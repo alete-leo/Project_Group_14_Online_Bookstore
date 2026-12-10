@@ -3,6 +3,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import pg from "pg";
+import bcrypt from "bcrypt";
 
 const app = express();
 const port = 3000;
@@ -41,6 +42,7 @@ genresDB.connect()
 
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(express.static("public"));
 
 app.use(cors());
@@ -91,8 +93,108 @@ res.status(500).send("Error submitting review.");
 }
 });
 
-app.listen(port, () => {
-console.log(`Server running on http://localhost:${port}`);
+// Register a new user
+app.post("/register", async (req, res) => {
+  const { name, email, password } = req.body;
+
+  try {
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        error: "Please fill in all required fields."
+      });
+    }
+
+    // Check if email already exists
+    const existinguser = await db.query(
+      "SELECT user_id FROM users WHERE email = $1",
+      [email] 
+    );
+
+    if (existinguser.rows.length > 0) {
+      return res.status(409).json({
+        error: "An account with this email already exists."
+      });
+    }
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Insert new user into database
+    const result = await db.query(
+      `INSERT INTO users (name, email, password_hash)
+      VALUES ($1, $2, $3)
+      RETURNING user_id, name, email`,
+      [name.trim(), email.trim().toLowerCase(), hashedPassword]
+    );
+
+    res.status(201).json({
+      message: "Account created successfully!",
+      user: result.rows[0]
+    });
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    res.status(500).json({
+      error: "Unable to create account."
+    });
+  }
+});
+
+// Login existing user
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  try {
+    if (!email || !password) {
+      return res.status(400).json({
+        error: "Please enter your email and password."
+      });
+    }
+
+    // Find user by email
+    const result = await db.query(
+      "SELECT * FROM users WHERE email = $1",
+      [email.trim().toLowerCase()]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({
+        error: "Invalid email or password."
+      });
+    }
+
+    const user = result.rows[0];
+
+    // Compare entered password with stored hash
+    const passwordMatch = await bcrypt.compare(
+      password,
+      user.password_hash
+    );
+
+    if (!passwordMatch) {
+      return res.status(401).json({
+        error: "invalid email or password."
+      });
+    }
+
+    // Successful login
+    res.json({
+      message: "Login successful!",
+      user: {
+        user_id: user.user_id,
+        name: user.name,
+        email: user.email
+      }
+    });
+
+  } catch (error) {
+    console.error("Login error:", error);
+    
+    res.status(500).json({
+      error: "Unable to log in."
+    });
+  }
 });
 
 
@@ -143,4 +245,8 @@ app.get("/genres/:id/books", async (req, res) => {
       error: "Error fetching books by genre"
     });
   }
+});
+
+app.listen(port, () => {
+console.log(`Server running on http://localhost:${port}`);
 });
