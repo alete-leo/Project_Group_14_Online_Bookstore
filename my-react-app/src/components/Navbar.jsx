@@ -4,7 +4,7 @@ import "../assets/Navbar.css";
 function Navbar() {
     return (
         <nav className="navbar">
-            <div className="logo">Bookstore</div>
+            <div className="logo">The Web's Picks Bookstore</div>
 
             <form className="search-bar">
                 <input type="text" placeholder="Search Book by Title, Author, Keyword, ISBN" />
