@@ -62,17 +62,6 @@ CHECK (review_value BETWEEN 1 AND 10);
 INSERT INTO reviews (book_id, review_value, username, review_text)
 VALUES (1, 10, 'First Reviewer', 'This is a great book!');
 
--- Create user table
-CREATE TABLE users (
-	user_id SERIAL PRIMARY KEY,
-	username VARCHAR(255) UNIQUE NOT NULL,
-	email VARCHAR(255) UNIQUE NOT NULL,
-	password_hash VARCHAR(255) NOT NULL,
-	name VARCHAR(255)
-);
-
-
-
 
 -- add extra books
 
@@ -139,3 +128,11 @@ WHERE id = 9; -- Other Worlds Than These
 UPDATE books
 SET image_url = 'https://books.google.com/books/content?id=vxXd0QEACAAJ&printsec=frontcover&img=1&zoom=1'
 WHERE id = 10; -- The Buffalo Hunter Hunter
+
+-- table for signin users
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NOT NULL
+);
