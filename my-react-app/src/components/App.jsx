@@ -9,13 +9,15 @@ import Home from "./Home";
 import Navbar from "./Navbar";
 import SignIn from "./SignIn";
 import SignUp from "./SignUp";
-import { Routes, Route } from "react-router";
+import { Routes, Route } from "react-router-dom";
 
 import React from "react";
 import BookList from "./BookList";
 import BookDetails from "./BookDetails";
 import AuthorDetails from "./AuthorDetails";
 import Footer from "./Footer";
+import Genres from "./Genres";
+import GenreBooks from "./GenreBooks";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<BookList />} />
+        <Route path="/genres" element={<Genres />} />
+        <Route path="/genres/:id" element={<GenreBooks />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/books/:id" element={<BookDetails />} />

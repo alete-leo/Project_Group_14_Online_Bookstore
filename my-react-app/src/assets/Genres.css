@@ -1,0 +1,128 @@
+.genres-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 45px 4%;
+    min-height: 65vh;
+    background-color: #f8f6f0;
+}
+
+.genres-container h1 {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+    color: #252d40;
+    margin-bottom: 12px;
+}
+
+.genres-container > p {
+    text-align: center;
+    color: #665;
+    margin-bottom: 35px;
+}
+
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.genre-card {
+    background-color: #19243d;
+    border-radius: 8px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.genre-card h2 {
+    color: white;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.genre-card p {
+    color: #e4eaf0;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.genre-card a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.genre-card:hover {
+    background-color: #194b63;
+}
+
+@media (max-width: 850px) {
+    .genres-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .genres-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.all-books-heading {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color:#252d40;
+    margin: 50px 0 30px
+}
+
+.all-books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 0 0 40px;
+}
+
+.all-book-card {
+    background-color: white;
+    border: 1px solid #deded8;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.all-book-cover {
+    width: 160px;
+    height: 230px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+    display: block;
+}
+
+.all-book-card h2 {
+    color: #252d40;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.all-book-card p {
+    color: #665;
+}
+
+@media (max-width: 850px) {
+    .all-books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .all-books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

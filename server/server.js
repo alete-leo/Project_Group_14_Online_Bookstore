@@ -23,7 +23,21 @@ const db = new pg.Client({
 });
 // make sure you have the right info before running
 
-db.connect();
+const genresDB = new pg.Client({
+  user: "postgres", 
+  host: "localhost",
+  database: "BookstoreGenres",
+  password: "postgres",
+  port: 5432.
+});
+
+db.connect()
+  .then(() => console.log("Connected to BookstoreDB..."))
+  .catch(err => console.error("BookstoreDB error:", err));
+
+genresDB.connect()
+  .then(() => console.log("Connected to BookstoreGenres.."))
+  .catch(err => console.error("BookstoreGenres error:", err));
 
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -80,3 +94,53 @@ app.post("/reviews", async (req, res) => {
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
 });
+
+// Get all genres
+app.get("/genres", async (req, res) => {
+  try {
+    const result = await genresDB.query(
+      "SELECT * FROM genres ORDER BY genre_name"
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Error fetching genres"
+    });
+  }
+});
+
+app.get("/genres/all-books", async (req, res) => {
+  try {
+    const result = await genresDB.query(
+      "SELECT * FROM books ORDER BY title"
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Error fetching all genre books"
+    });
+  }
+});
+
+app.get("/genres/:id/books", async (req, res) => {
+  const genreId = req.params.id;
+
+  try {
+    const result = await genresDB.query(
+      "SELECT * FROM books WHERE genre_id = $1",
+      [genreId]
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Error fetching books by genre"
+    });
+  }
+});
+

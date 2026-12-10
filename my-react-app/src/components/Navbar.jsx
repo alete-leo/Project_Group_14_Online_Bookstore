@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../assets/Navbar.css";
 
 function Navbar() {
@@ -16,7 +16,7 @@ function Navbar() {
                 <li><Link to="/books">Books</Link></li>
                 <li><Link to="/genres">Genres</Link></li>
                 <li><Link to="/signin">Sign In</Link></li>
-                <li><Link to="/cart">Shopping Cart</Link></li>
+                <li><Link to="/cart">Cart</Link></li>
             </ul>
         </nav>
     );

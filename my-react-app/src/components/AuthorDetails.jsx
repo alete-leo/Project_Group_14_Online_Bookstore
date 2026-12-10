@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams } from "react-router-dom";
 import "../assets/General.css";
 
 function AuthorDetails() {

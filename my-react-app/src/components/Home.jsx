@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../assets/Home.css";
 import bookstoreImage from "../assets/bookstore.jpg";
 
@@ -13,7 +13,7 @@ function Home() {
 
                     <p className="hero-description">Explore our collection of books, discover new authors, and find your next great read.</p>
 
-                    <Link to="/books" className="shop-button">
+                    <Link to="/Genres" className="shop-button">
                     Explore Our Book Collection
                     </Link>
                 </div>

@@ -1,0 +1,88 @@
+.back-to-genres {
+    display: inline-block;
+    background-color: #19243d;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 25px;
+    transition: background-color 0.2s ease;
+}
+
+.back-to-genres:hover {
+    background-color: #194b63;
+}
+
+.genre-books-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 4%;
+    min-height: 65vh;
+    background-color: #f8f6f0;
+}
+
+.genre-books-container h1 {
+    color: #19243d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.book-card {
+    background-color: white;
+    border: 1px solid #deded8;
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 420px;
+    height: auto;
+    align-self: start;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.book-card h2 {
+    color: #252d40;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.book-card p {
+    color: #665;
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.book-cover {
+    width: 160px;
+    height: 230px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+    display: block;
+}
+
+@media (max-width: 850px) {
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
