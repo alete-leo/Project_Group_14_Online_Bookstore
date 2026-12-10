@@ -19,7 +19,7 @@ const db = new pg.Client({
 user: "postgres",
 host: "localhost",
 database: "BookstoreDB",
-password: "Brenner1",
+password: "postgres",
 port: 5432,
 });
 // make sure you have the right info before running
@@ -28,7 +28,7 @@ const genresDB = new pg.Client({
   user: "postgres", 
   host: "localhost",
   database: "BookstoreGenres",
-  password: "Brenner1",
+  password: "postgres",
   port: 5432,
 });
 
