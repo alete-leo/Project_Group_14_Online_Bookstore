@@ -2,8 +2,8 @@
     display: flex;
     align-items: stretch;
     flex: 1;
-    max-width: 480px;
-    min-width: 250px;
+    width: 100%;
+    min-width: 0;
     height: 44px;
 }
 
@@ -19,7 +19,8 @@
 .search-bar button {
     padding: 0 20px;
     border: none;
-    background-color: e9dfce;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #e9dfce;
     color: #192c49;
     cursor: pointer;
     border-radius: 0 5px 5px 0;
@@ -29,9 +30,10 @@
 
 .search-container {
     position: relative;
-    flex: 1;
-    max-width: 480px;
-    min-width: 250px;
+    flex: 0 0 520px;
+    width: 520px;
+    max-width: none;
+    min-width: 0;
 }
 
 .search-results {
@@ -43,7 +45,7 @@
     color: #192c49;
     border: 1px solid #deded8;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0,15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     z-index: 1000;
     max-height: 300px;
     overflow-y: auto;
@@ -66,7 +68,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 18px 4%;
-    background-color: #172642;
+    background-color: #192c49;
     color: #F7F5EF;
     gap: 20px;
     box-sizing: border-box;
@@ -76,17 +78,19 @@
     font-family: 'Playfasir Display', serif;
     font-size: 26px;
     font-weight: 600;
-    }
+    white-space: nowrap;
+    flex-shrink: 0;
+}
 
 .nav-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 8px;
     list-style: none;
-    margin: 0;
+    margin-left: 0;
     padding: 0;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .nav-links a {

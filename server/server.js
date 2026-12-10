@@ -23,7 +23,6 @@ port: 5432,
 });
 // make sure you have the right info before running
 
-db.connect();
 const genresDB = new pg.Client({
   user: "postgres", 
   host: "localhost",

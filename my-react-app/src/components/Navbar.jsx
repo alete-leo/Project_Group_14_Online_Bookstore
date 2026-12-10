@@ -1,6 +1,6 @@
-import { use, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import "../assets/Navbar.css";
+import "../assets/NavBar.css";
 
 function Navbar() {
     const [searchTerm, setSearchTerm] = useState("");
