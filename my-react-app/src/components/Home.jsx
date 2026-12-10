@@ -26,10 +26,8 @@ function Home() {
                     />
                 </div>
             </section>
-            <section>
-                <p className="hero-content">
-                    <h1> You're entering a world where readers like you on the web decide on our book selection!</h1>
-                </p>
+            <section className="book-section">
+                <h1> You're entering a world where readers like you on the web decide on our book selection!</h1>
                 <img src={BookOptions} alt="Book Options" />
             </section>
         </main>
