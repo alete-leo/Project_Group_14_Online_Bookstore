@@ -37,7 +37,7 @@ function Navbar() {
 
     return (
         <nav className="navbar">
-            <div className="logo">Bookstore</div>
+            <div className="logo">The Web's Picks Bookstore</div>
 
             <div className="search-container">
                 <form className="search-bar" onSubmit={handleSearch}>

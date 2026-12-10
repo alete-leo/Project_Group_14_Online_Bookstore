@@ -71,3 +71,71 @@ CREATE TABLE users (
 	name VARCHAR(255)
 );
 
+
+
+
+-- add extra books
+
+INSERT INTO books (id, author_id, title, descr)
+VALUES
+(2, 2, 'The Hobbit', 'A fantasy adventure.'),
+(3, 3, 'Pride and Prejudice', 'A classical romance novel.'),
+(4, 4, 'The Silent Patient', 'A psychological mystery.'),
+(5, 5, 'Dune', 'A science fiction epic.'),
+(6, 6, 'Dracula', 'A classic horror novel.'),
+(7, 7, 'The Book Thief', 'A historical fiction story.'),
+(8, 2, 'The Fellowship of the Ring', 'The first book in The Lord of the Rings trilogy.'),
+(9, 8, 'Other Worlds Than These (The Talisman #3)', 'Finale of the Talisman Trilogy.'),
+(10, 9, 'The Buffalo Hunter Hunter', 'A historical horror novel set in the American West.');
+
+INSERT INTO authors (id, username)
+VALUES
+(1, 'Tester Mann'),
+(2, 'J.R.R. Tolkien'),
+(3, 'Jane Austen'),
+(4, 'Alex Michaelides'),
+(5, 'Frank Herbert'),
+(6, 'Bram Stoker'),
+(7, 'Markus Zusak'),
+(8, 'Stephen King, Peter Straub'),
+(9, 'Stephen Graham Jones');
+
+ALTER TABLE books
+ADD COLUMN image_url TEXT;
+
+-- update each book with images
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg'
+WHERE id = 2; -- The Hobbit
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg'
+WHERE id = 3; -- Pride and Prejudice
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg'
+WHERE id = 4; -- The Silent Patient
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg'
+WHERE id = 5; -- Dune
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780486411095-L.jpg'
+WHERE id = 6; -- Dracula
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg'
+WHERE id = 7; -- The Book Thief
+
+UPDATE books
+SET image_url = 'https://covers.openlibrary.org/b/isbn/9780544003415-L.jpg'
+WHERE id = 8; -- The Fellowship of the Ring
+
+UPDATE books
+SET image_url = 'https://books.google.com/books/content?id=m5kg0gEACAAJ&printsec=frontcover&img=1&zoom=1'
+WHERE id = 9; -- Other Worlds Than These
+
+UPDATE books
+SET image_url = 'https://books.google.com/books/content?id=vxXd0QEACAAJ&printsec=frontcover&img=1&zoom=1'
+WHERE id = 10; -- The Buffalo Hunter Hunter

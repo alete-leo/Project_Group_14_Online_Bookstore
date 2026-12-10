@@ -61,6 +61,7 @@ function BookList() {
                                             <h3>{book.title}</h3>
                                             <p>Book ID: {book.id}</p>
                                             <p>Author ID: {book.author_id}</p>
+                                            <img src={book.image_url} alt={book.title} className="book-cover" />
                                             
                                         </div>
                                         </Link>

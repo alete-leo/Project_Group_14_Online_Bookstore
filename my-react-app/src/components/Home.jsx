@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "../assets/Home.css";
 import bookstoreImage from "../assets/bookstore.jpg";
+import BookOptions from "../assets/BookOptions.png";
 
 function Home() {
     return(
@@ -24,6 +25,12 @@ function Home() {
                         alt="Bookstore Image"
                     />
                 </div>
+            </section>
+            <section>
+                <p className="hero-content">
+                    <h1> You're entering a world where readers like you on the web decide on our book selection!</h1>
+                </p>
+                <img src={BookOptions} alt="Book Options" />
             </section>
         </main>
         
